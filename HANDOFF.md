@@ -22,10 +22,13 @@ Then open http://localhost:5173/. Use a server rather than opening the file dire
   localStorage under `pk-egg-best`.
 - **Hire / contact**: Legacy Games Discord (https://discord.gg/pm3twtA78w), the game Discord, the appeal link and his
   Discord name with a copy button.
-- **Music ("In Another Life")**: Katy Perry, "The One That Got Away", through the official YouTube embed in a small
-  grey mini-player (bottom right). Click to play, never autoplays, loops. Change the song by editing `IDS` in the sound
-  script (first ID that embeds wins). Add `?mute` to the URL to test silently. YouTube refuses embeds inside the Claude
-  browser pane (error 150 for every video), so check it in a normal browser.
+- **Music ("In Another Life")**: Katy Perry, "The One That Got Away". A plain `<audio>` element plays Spotify's official
+  30-second preview (the chorus: "I would be your girl ... in another life ... the one that got away"), streamed from
+  Spotify's CDN and looped. There is no YouTube, no ads and no video, and one tap on the nav button plays it on any
+  device. If that file fails, Apple's preview (verse 2) loads instead. Add `?mute` to the URL to test silently.
+  - A full-length track would need a licensed player or a self-hosted copy of a commercial recording, so neither is used.
+  - Every official preview was transcribed with Whisper. Only Spotify's contains the chorus line; Apple's and Deezer's
+    do not.
 
 ## Motion stack
 
@@ -51,13 +54,14 @@ Then open http://localhost:5173/. Use a server rather than opening the file dire
 
 ## OWNER TODO
 
-1. **Music**: done via the YouTube embed. Click "In Another Life" on the live site in a normal browser once to hear it.
+1. **Music**: done (Spotify preview, see above). Nothing to do.
 2. **Placeholders**: fill in the bracketed text in `index.html` (search for `[`): what he handles day to day, the
    Roblox game link, rates or availability.
 3. **Real 3D avatar**: the old mesh showed an older outfit, so it was removed; the hero shows his current avatar
    (`img/avatar.png`) as a floating, mouse-tilted 2D render. Roblox serves the 3D model only to signed-in users.
    - Sign in to Roblox in a browser.
-   - Open https://thumbnails.roblox.com/v1/users/avatar-3d?userId=7173367269 and copy `imageUrl`.
+   - Open https://thumbnails.roblox.com/v1/users/avatar-3d?userId=7173367269 and copy `imageUrl`. For any other
+     player, run `node tools/avatar.mjs <RobloxUsername>` and it prints their link.
    - Run `node tools/avatar.mjs <imageUrl>`; the page switches to live 3D on its own once `models/` has a mesh.
    - If the item names change, update the loadout list as well.
 

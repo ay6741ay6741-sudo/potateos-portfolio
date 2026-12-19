@@ -1,8 +1,8 @@
 // Roblox avatar-3d -> models/avatar.bin + models/avatar.json (+ textures) for the site.
 //
-// Roblox now needs a signed-in session for the avatar-3d endpoint, so the owner fetches the JSON once:
-//   1. Sign in to roblox.com, open https://thumbnails.roblox.com/v1/users/avatar-3d?userId=7173367269
-//   2. Copy the "imageUrl" value (a public rbxcdn link) and run:  node tools/avatar.mjs "<imageUrl>"
+// Any player, two steps (every Roblox 3D endpoint needs a signed-in browser, so the tool never touches cookies):
+//   1. node tools/avatar.mjs <RobloxUsername>     -> prints that player's avatar-3d link
+//   2. Open the link while signed in to roblox.com, copy "imageUrl", then:  node tools/avatar.mjs "<imageUrl>"
 //      (a saved copy of that JSON page also works:  node tools/avatar.mjs saved.json)
 // Self-check without network:  node tools/avatar.mjs --selftest
 import { writeFile, readFile, mkdir } from 'node:fs/promises';
@@ -78,6 +78,11 @@ if (process.argv[2] === '--selftest') {
   const { meta } = pack(o);
   console.assert(meta.verts === 4 && meta.max[1] === 1, 'pack');
   console.log('selftest ok');
+} else if (/^\w{3,20}$/.test(process.argv[2] || '')) {
+  const r = await fetch('https://users.roblox.com/v1/usernames/users', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ usernames: [process.argv[2]], excludeBannedUsers: false }) });
+  const u = (await r.json()).data?.[0];
+  if (!u) { console.log(`no Roblox user named ${process.argv[2]}`); process.exit(1); }
+  console.log(`${u.name} (userId ${u.id})\n1. Open while signed in to roblox.com:  https://thumbnails.roblox.com/v1/users/avatar-3d?userId=${u.id}\n2. Copy "imageUrl", then run:  node tools/avatar.mjs "<imageUrl>"`);
 } else if (process.argv[2]) {
   const arg = process.argv[2];
   let j = /^https?:/.test(arg) ? JSON.parse(await get(arg)) : JSON.parse(await readFile(arg, 'utf8'));
@@ -96,4 +101,4 @@ if (process.argv[2] === '--selftest') {
   await writeFile(new URL('avatar.bin', OUT), bin);
   await writeFile(new URL('avatar.json', OUT), JSON.stringify(meta));
   console.log(`avatar: ${meta.verts} verts, ${meta.groups.length} materials, ${texFile.size} textures -> models/`);
-} else console.log('usage: node tools/avatar.mjs <avatar-3d imageUrl | saved.json> | --selftest');
+} else console.log('usage: node tools/avatar.mjs <RobloxUsername | avatar-3d imageUrl | saved.json> | --selftest');

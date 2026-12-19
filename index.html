@@ -49,13 +49,11 @@ main{overflow-x:hidden;overflow-x:clip}
 .nav ul a{position:relative}
 .nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.7,0,.2,1)}
 .nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
-.snd{display:flex;align-items:center;gap:10px}.snd[hidden]{display:none}
+.snd{display:flex;align-items:center;gap:10px;padding:12px;margin:-12px}.snd[hidden]{display:none}
 .eq{display:flex;align-items:flex-end;gap:2px;height:12px}
 .eq i{width:2px;height:100%;background:currentColor;transform-origin:bottom;transform:scaleY(.25);animation:eq 1s ease-in-out infinite;animation-play-state:paused}
 .eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}
 .snd.is-on .eq i{animation-play-state:running}
-.mp{position:absolute;overflow:hidden;opacity:0;pointer-events:none}.mp.arm{pointer-events:auto}
-.mp iframe{position:absolute;left:50%;top:50%;width:356px;height:200px;margin:-100px 0 0 -178px;border:0}
 @keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
 @media (max-width:760px){.nav ul{display:none}}
 
@@ -179,7 +177,7 @@ footer{padding:0 var(--pad) 28px;border-top:1px solid var(--ln);overflow:hidden}
     <li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#loadout">Loadout</a></li><li><a href="#play">Play</a></li><li><a href="#hire">Hire</a></li>
   </ul>
   <button class="snd mono" id="snd" aria-pressed="false" aria-label="Play In Another Life"><span class="eq"><i></i><i></i><i></i><i></i></span><span>In Another Life</span></button>
-  <div class="mp" id="mp" aria-hidden="true"><div id="yt"></div></div>
+  <audio id="song" preload="none" loop src="https://p.scdn.co/mp3-preview/4c37249b9fc2962f5ef829e216314e9caeaee367"></audio>
 </nav>
 
 <main>
@@ -420,36 +418,22 @@ else ScrollTrigger.create({
   }
 });
 
-/* sound: "In Another Life" through the official YouTube embed (visible player, click to play, never autoplay).
-   Swap the song: change IDS (first one that embeds wins). Add ?mute to the URL to test silently. */
+/* sound: Spotify's official 30s preview of Katy Perry - The One That Got Away (track 6hkOqJ5mE093AQf2lbZnsG).
+   It is the chorus: "I would be your girl ... in another life, I would make you stay ... the one that got away", looped.
+   Plain <audio> streamed from Spotify's CDN: no ads, no video, plays from one tap on every device.
+   If that file ever fails, Apple's preview (iTunes id 716192666, verse 2) loads instead. Add ?mute to test silently. */
 (() => {
-  const IDS = ['oXEyW4rA4Z8', 'Ahha3Cqe_fk', 'nmm5kEZkS8Q']; // Katy Perry - The One That Got Away ("in another life I would be your girl")
-  const b = $('#snd'), box = $('#mp'), MUTE = /[?&]mute\b/.test(location.search);
-  // iPhone, iPad and Safari only start sound from a tap inside YouTube's own frame, so an invisible player sits under the button
-  // and the first tap lands on it. Elsewhere the button's click starts it through the API. Audio only: the video is never shown.
-  const NATIVE = matchMedia('(pointer: coarse)').matches || /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
-  let p = null, ready = false, want = false, started = false, on = false, i = 0, t;
-  const fit = () => Object.assign(box.style, { left: b.offsetLeft - 12 + 'px', top: b.offsetTop - 12 + 'px', width: b.offsetWidth + 24 + 'px', height: b.offsetHeight + 24 + 'px' }); // 12px of slack: a thumb that misses the small label still hits
-  const arm = (v) => box.classList.toggle('arm', v && ready);
-  const set = (v) => { on = v; if (v) started = true; b.classList.toggle('is-on', v); b.setAttribute('aria-pressed', String(v)); arm(!v && NATIVE && !started); };
-  const load = () => { if (p) return; p = 1;
-    window.onYouTubeIframeAPIReady = () => { p = new YT.Player('yt', {
-      host: 'https://www.youtube-nocookie.com', videoId: IDS[0], width: 356, height: 200,
-      playerVars: { loop: 1, playlist: IDS[0], playsinline: 1, rel: 0 },
-      events: {
-        onReady: (e) => { ready = true; e.target.getIframe().tabIndex = -1; MUTE ? e.target.mute() : e.target.setVolume(60); fit(); set(on); if (want) e.target.playVideo(); },
-        onStateChange: (e) => { if (e.data === YT.PlayerState.PLAYING) set(true); else if (e.data === YT.PlayerState.PAUSED) set(false); },
-        onError: () => { if (++i < IDS.length) { p.loadPlaylist({ playlist: [IDS[i]] }); p.setLoop(true); } else b.hidden = true; }
-      } }); };
-    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => { b.hidden = true; }; document.head.append(s); };
-  addEventListener('load', load); addEventListener('pointerdown', load, { once: true });
-  addEventListener('resize', () => ready && fit());
-  addEventListener('blur', () => setTimeout(() => { if (box.contains(document.activeElement)) b.classList.add('is-on'); })); // tap went into the hidden player: show "on" while YouTube's ad runs
-  b.addEventListener('click', () => {
-    if (on) { p.pauseVideo(); want = false; set(false); return; }
-    want = true; load(); if (ready) p.playVideo();
-    clearTimeout(t); t = setTimeout(() => { if (want && !on) arm(true); }, 1500); // still blocked: the next tap goes straight to YouTube
-  });
+  const b = $('#snd'), a = $('#song');
+  a.muted = /[?&]mute\b/.test(location.search); a.volume = 0.6;
+  const set = (v) => { b.classList.toggle('is-on', v); b.setAttribute('aria-pressed', String(v)); };
+  let retried = false, want = false;
+  a.onplay = () => set(true); a.onpause = () => set(false);
+  a.onerror = () => {
+    if (retried) { b.hidden = true; return; } retried = true;
+    window.songCb = (d) => { const u = d && d.results && d.results[0] && d.results[0].previewUrl; if (!u) { b.hidden = true; return; } a.src = u; if (want) a.play().catch(() => {}); };
+    const s = document.createElement('script'); s.src = 'https://itunes.apple.com/lookup?id=716192666&callback=songCb'; s.onerror = () => { b.hidden = true; }; document.head.append(s);
+  };
+  b.addEventListener('click', () => { want = a.paused; want ? a.play().catch(() => {}) : a.pause(); });
 })();
 
 /* copy handle */
