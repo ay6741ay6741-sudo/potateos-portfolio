@@ -59,8 +59,9 @@ Then open http://localhost:5173/. Use a server rather than opening the file dire
    - Open https://thumbnails.roblox.com/v1/users/avatar-3d?userId=7173367269 and copy `imageUrl`.
    - Run `node tools/avatar.mjs <imageUrl>`.
    - If the item names change, update the loadout list as well.
-4. **Hosting (needs the owner's OK)**: host it on GitHub Pages the same way as jace-portfolio.
-   - Create a public repo, for example `potateos-portfolio`, and push `master`.
-   - Under Settings > Pages, choose Deploy from branch, `master`, `/`.
-   - The site is static and every path is relative, so it works as is.
-   - Nothing has been pushed yet.
+## Live
+
+- **Site**: https://ay6741ay6741-sudo.github.io/potateos-portfolio/ (GitHub Pages from `master`, `/`), published
+  2026-12-19 with the owner's OK.
+- **Repo**: https://github.com/ay6741ay6741-sudo/potateos-portfolio
+- **To update the site**: commit and push to `master`. Pages rebuilds in about a minute.
