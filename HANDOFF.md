@@ -65,6 +65,8 @@ Then open http://localhost:5173/. Use a server rather than opening the file dire
 3. **3D avatar**: done. `models/` holds his current outfit (pumpkin, tux, crown); the site loads it live in 3D and
    revalidates on every load. To refresh after an outfit change, copy `imageUrl` from
    https://thumbnails.roblox.com/v1/users/avatar-3d?userId=7173367269 and run `node tools/avatar.mjs <imageUrl>`.
+4. **Short link**: `potateos.pages.dev` is free. Run `npx wrangler login` once (approve in the browser), then
+   Claude deploys with `npx wrangler pages deploy . --project-name potateos`.
 
 ## Fonts
 
