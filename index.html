@@ -54,6 +54,9 @@ main{overflow-x:hidden;overflow-x:clip}
 .eq i{width:2px;height:100%;background:currentColor;transform-origin:bottom;transform:scaleY(.25);animation:eq 1s ease-in-out infinite;animation-play-state:paused}
 .eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}
 .snd.is-on .eq i{animation-play-state:running}
+.mp{position:fixed;right:20px;bottom:20px;z-index:90;width:min(356px,calc(100vw - 40px));aspect-ratio:16/9;min-height:200px;border:1px solid var(--ln);background:#000;filter:grayscale(1);transition:opacity .4s,transform .4s}
+.mp[hidden]{display:block;opacity:0;transform:translateY(16px);pointer-events:none}
+.mp iframe{width:100%;height:100%;display:block;border:0}
 @keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
 @media (max-width:760px){.nav ul{display:none}}
 
@@ -176,8 +179,9 @@ footer{padding:0 var(--pad) 28px;border-top:1px solid var(--ln);overflow:hidden}
   <ul class="mono">
     <li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#loadout">Loadout</a></li><li><a href="#play">Play</a></li><li><a href="#hire">Hire</a></li>
   </ul>
-  <button class="snd mono" id="snd" aria-pressed="false" aria-label="Play In Another Life" hidden><span class="eq"><i></i><i></i><i></i><i></i></span><span>In Another Life</span></button>
+  <button class="snd mono" id="snd" aria-pressed="false" aria-label="Play In Another Life"><span class="eq"><i></i><i></i><i></i><i></i></span><span>In Another Life</span></button>
 </nav>
+<div class="mp" id="mp" hidden><div id="yt"></div></div>
 
 <main>
 <header class="hero" id="top">
@@ -417,15 +421,28 @@ else ScrollTrigger.create({
   }
 });
 
-/* sound: "In Another Life", click to play, never autoplay; drop the mp3 at audio/track.mp3 and remove `hidden` from #snd */
+/* sound: "In Another Life" through the official YouTube embed (visible player, click to play, never autoplay).
+   Swap the song: change IDS (first one that embeds wins). Add ?mute to the URL to test silently. */
 (() => {
-  const b = $('#snd'), src = 'audio/track.mp3'; let a = null, on = false;
-  const off = () => { on = false; b.classList.remove('is-on'); b.setAttribute('aria-pressed', 'false'); };
+  const IDS = ['oXEyW4rA4Z8', 'Ahha3Cqe_fk', 'nmm5kEZkS8Q']; // Katy Perry - The One That Got Away ("in another life I would be your girl")
+  const b = $('#snd'), card = $('#mp'); let p = null, i = 0, on = false;
+  const set = (v) => { on = v; b.classList.toggle('is-on', v); b.setAttribute('aria-pressed', String(v)); };
+  const make = () => { p = new YT.Player('yt', {
+    host: 'https://www.youtube-nocookie.com', videoId: IDS[0], width: 356, height: 200,
+    playerVars: { autoplay: 1, loop: 1, playlist: IDS[0], playsinline: 1, rel: 0 },
+    events: {
+      onReady: (e) => { if (/[?&]mute\b/.test(location.search)) e.target.mute(); else e.target.setVolume(60); e.target.playVideo(); },
+      onStateChange: (e) => { if (e.data === YT.PlayerState.PLAYING) set(true); else if (e.data === YT.PlayerState.PAUSED) set(false); },
+      onError: () => { if (++i < IDS.length) p.loadPlaylist({ playlist: [IDS[i]] }); else set(false); } // all blocked: card stays, YouTube's own "Watch on YouTube" link still works
+    } }); };
   b.addEventListener('click', () => {
-    if (!a) { a = new Audio(src); a.preload = 'none'; a.loop = true; a.volume = 0; a.addEventListener('error', () => { off(); b.hidden = true; }); }
-    gsap.killTweensOf(a);
-    if (on) { off(); gsap.to(a, { volume: 0, duration: 0.6, onComplete: () => a.pause() }); return; }
-    a.play().then(() => { on = true; b.classList.add('is-on'); b.setAttribute('aria-pressed', 'true'); gsap.to(a, { volume: 0.6, duration: 1.2 }); }, off);
+    if (!p) {
+      card.hidden = false; set(true);
+      window.onYouTubeIframeAPIReady = make;
+      const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => { set(false); card.hidden = true; }; document.head.append(s);
+      return;
+    }
+    if (on) { p.pauseVideo(); set(false); card.hidden = true; } else { card.hidden = false; p.playVideo(); set(true); }
   });
 })();
 

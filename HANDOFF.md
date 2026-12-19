@@ -22,7 +22,10 @@ Then open http://localhost:5173/. Use a server rather than opening the file dire
   localStorage under `pk-egg-best`.
 - **Hire / contact**: Legacy Games Discord (https://discord.gg/pm3twtA78w), the game Discord, the appeal link and his
   Discord name with a copy button.
-- **Music toggle**: click to play `audio/track.mp3`. It starts off, never autoplays, and hides itself if the file is missing.
+- **Music ("In Another Life")**: Katy Perry, "The One That Got Away", through the official YouTube embed in a small
+  grey mini-player (bottom right). Click to play, never autoplays, loops. Change the song by editing `IDS` in the sound
+  script (first ID that embeds wins). Add `?mute` to the URL to test silently. YouTube refuses embeds inside the Claude
+  browser pane (error 150 for every video), so check it in a normal browser.
 
 ## Motion stack
 
@@ -48,9 +51,7 @@ Then open http://localhost:5173/. Use a server rather than opening the file dire
 
 ## OWNER TODO
 
-1. **Music ("In Another Life")**: drop a copy he has the rights to host at `audio/track.mp3`, then remove the
-   `hidden` attribute from `<button id="snd">` in `index.html`. Until then the button stays hidden. The song was
-   not downloaded because it is copyrighted. Click to play only, it never autoplays.
+1. **Music**: done via the YouTube embed. Click "In Another Life" on the live site in a normal browser once to hear it.
 2. **Placeholders**: fill in the bracketed text in `index.html` (search for `[`): what he handles day to day, the
    Roblox game link, rates or availability.
 3. **Real 3D avatar**: the old mesh showed an older outfit, so it was removed; the hero shows his current avatar
