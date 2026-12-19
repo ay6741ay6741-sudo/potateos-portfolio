@@ -442,7 +442,9 @@ else ScrollTrigger.create({
         onError: () => { if (++i < IDS.length) { p.loadPlaylist({ playlist: [IDS[i]] }); p.setLoop(true); } else b.hidden = true; }
       } }); };
     const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => { b.hidden = true; }; document.head.append(s); };
-  addEventListener('load', load); addEventListener('pointerdown', load, { once: true }); addEventListener('resize', () => ready && fit());
+  addEventListener('load', load); addEventListener('pointerdown', load, { once: true });
+  addEventListener('resize', () => ready && fit());
+  addEventListener('blur', () => setTimeout(() => { if (box.contains(document.activeElement)) b.classList.add('is-on'); })); // tap went into the hidden player: show "on" while YouTube's ad runs
   b.addEventListener('click', () => {
     if (on) { p.pauseVideo(); want = false; set(false); return; }
     want = true; load(); if (ready) p.playVideo();
