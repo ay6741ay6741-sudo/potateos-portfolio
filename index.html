@@ -7,9 +7,14 @@
 <meta name="description" content="Potateos_kingdom: manager for the Roblox game Throw an Egg Into Space (300,000+ CCU). Available for professional work.">
 <meta name="theme-color" content="#070707">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070707'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23f5f5f2'%3EPK%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Geist-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <noscript><style>.loader{display:none}</style></noscript>
 <style>
-:root{--bk:#070707;--wt:#f5f5f2;--g1:#8b8b87;--g2:#3a3a38;--g3:#161616;--ln:rgba(245,245,242,.1);--sans:Inter,"SF Pro Display",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--pad:clamp(20px,4vw,56px)}
+@font-face{font-family:Geist;src:url(fonts/Geist-Regular.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:Geist;src:url(fonts/Geist-SemiBold.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/GeistMono-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--bk:#070707;--wt:#f5f5f2;--g1:#8b8b87;--g2:#3a3a38;--g3:#161616;--ln:rgba(245,245,242,.1);--sans:Geist,"SF Pro Display",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--pad:clamp(20px,4vw,56px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bk);color:var(--wt);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
@@ -26,6 +31,7 @@ main{overflow-x:hidden;overflow-x:clip}
 /* loader */
 .loader{position:fixed;inset:0;z-index:100;background:var(--wt);color:var(--bk);display:flex;align-items:flex-end;justify-content:space-between;padding:var(--pad)}
 .loader b{font-size:clamp(64px,16vw,220px);font-weight:600;letter-spacing:-.06em;line-height:.8}
+.loader b,.loader span{visibility:hidden}
 .loader span{font-family:var(--mono);font-size:clamp(28px,5vw,64px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .rm .loader{display:none}
 
@@ -43,7 +49,7 @@ main{overflow-x:hidden;overflow-x:clip}
 .nav ul a{position:relative}
 .nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.7,0,.2,1)}
 .nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
-.snd{display:flex;align-items:center;gap:10px}
+.snd{display:flex;align-items:center;gap:10px}.snd[hidden]{display:none}
 .eq{display:flex;align-items:flex-end;gap:2px;height:12px}
 .eq i{width:2px;height:100%;background:currentColor;transform-origin:bottom;transform:scaleY(.25);animation:eq 1s ease-in-out infinite;animation-play-state:paused}
 .eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}
@@ -170,7 +176,7 @@ footer{padding:0 var(--pad) 28px;border-top:1px solid var(--ln);overflow:hidden}
   <ul class="mono">
     <li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#loadout">Loadout</a></li><li><a href="#play">Play</a></li><li><a href="#hire">Hire</a></li>
   </ul>
-  <button class="snd mono" id="snd" aria-pressed="false" aria-label="Play music"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="sndt">Sound off</span></button>
+  <button class="snd mono" id="snd" aria-pressed="false" aria-label="Play In Another Life" hidden><span class="eq"><i></i><i></i><i></i><i></i></span><span>In Another Life</span></button>
 </nav>
 
 <main>
@@ -329,10 +335,13 @@ function intro() {
 if (RM) intro();
 else {
   const c = { v: 0 }, ld = $('#ld');
-  gsap.timeline()
+  // start the count once the loader's own fonts are in (capped so a slow font never holds the page)
+  Promise.race([Promise.all(['600 1em Geist', '1em "Geist Mono"'].map((f) => document.fonts.load(f))), new Promise((r) => setTimeout(r, 1200))])
+    .catch(() => {}).then(() => gsap.timeline()
+    .to('.loader b, .loader span', { autoAlpha: 1, duration: 0.25 })
     .to(c, { v: 100, duration: 1.1, ease: 'power2.inOut', onUpdate: () => { ld.textContent = String(Math.round(c.v)).padStart(3, '0'); } })
     .to('.loader', { yPercent: -100, duration: 0.95, ease: 'expo.inOut', onStart: intro })
-    .set('.loader', { display: 'none' });
+    .set('.loader', { display: 'none' }));
 }
 
 if (!RM) {
@@ -408,17 +417,15 @@ else ScrollTrigger.create({
   }
 });
 
-/* sound: click to play, never autoplay */
+/* sound: "In Another Life", click to play, never autoplay; drop the mp3 at audio/track.mp3 and remove `hidden` from #snd */
 (() => {
-  const b = $('#snd'), t = $('#sndt'); let a = null, on = false;
-  const off = (label) => { on = false; b.classList.remove('is-on'); b.setAttribute('aria-pressed', 'false'); t.textContent = label; };
+  const b = $('#snd'), src = 'audio/track.mp3'; let a = null, on = false;
+  const off = () => { on = false; b.classList.remove('is-on'); b.setAttribute('aria-pressed', 'false'); };
   b.addEventListener('click', () => {
-    if (!a) { a = new Audio('audio/track.mp3'); a.preload = 'none'; a.loop = true; a.muted = true; a.volume = 0; a.addEventListener('error', () => off('Track missing')); }
+    if (!a) { a = new Audio(src); a.preload = 'none'; a.loop = true; a.volume = 0; a.addEventListener('error', () => { off(); b.hidden = true; }); }
     gsap.killTweensOf(a);
-    if (on) { off('Sound off'); gsap.to(a, { volume: 0, duration: 0.6, onComplete: () => a.pause() }); return; }
-    a.muted = false;
-    a.play().then(() => { on = true; b.classList.add('is-on'); b.setAttribute('aria-pressed', 'true'); t.textContent = 'Sound on'; gsap.to(a, { volume: 0.6, duration: 1.2 }); })
-      .catch(() => off('Track missing'));
+    if (on) { off(); gsap.to(a, { volume: 0, duration: 0.6, onComplete: () => a.pause() }); return; }
+    a.play().then(() => { on = true; b.classList.add('is-on'); b.setAttribute('aria-pressed', 'true'); gsap.to(a, { volume: 0.6, duration: 1.2 }); }, off);
   });
 })();
 
@@ -508,7 +515,21 @@ import * as THREE from './vendor/three.module.min.js';
 const stage = document.getElementById('avatar');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE = matchMedia('(pointer: fine)').matches;
-const fallback = (why) => { console.info('[avatar] showing 2D image:', why); stage.classList.add('is-2d'); stage.querySelector('img').loading = 'eager'; };
+const fallback = (why) => {
+  console.info('[avatar] showing 2D image:', why);
+  const img = stage.querySelector('img'); img.loading = 'eager'; stage.classList.add('is-2d');
+  if (RM) return;
+  // float + mouse tilt on the image, paused off screen
+  gsap.set(img, { xPercent: -50, yPercent: -50, x: 0, y: 0, transformPerspective: 900 });
+  const go = () => gsap.fromTo(img, { scale: 0.82, rotationY: -28 }, { scale: 1, rotationY: 0, duration: 1.8, ease: 'expo.out' });
+  if (window.__pkIntro) go(); else addEventListener('pk:intro', go, { once: true });
+  const float = gsap.to(img, { y: -14, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  new IntersectionObserver(([en]) => float.paused(!en.isIntersecting)).observe(stage);
+  if (FINE) {
+    const rx = gsap.quickTo(img, 'rotationX', { duration: 0.9, ease: 'power3' }), ry = gsap.quickTo(img, 'rotationY', { duration: 0.9, ease: 'power3' });
+    addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; ry((e.clientX / innerWidth * 2 - 1) * 16); rx(-(e.clientY / innerHeight * 2 - 1) * 8); }, { passive: true });
+  }
+};
 
 if (RM) fallback('reduced motion');
 else new IntersectionObserver((es, io) => {

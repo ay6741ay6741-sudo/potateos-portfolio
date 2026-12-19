@@ -48,17 +48,23 @@ Then open http://localhost:5173/. Use a server rather than opening the file dire
 
 ## OWNER TODO
 
-1. **Music**: put the real track at `audio/track.mp3`, using a file he has the rights to. The current file is a
-   synthesized placeholder. The Kodak Black track was not downloaded because it is copyrighted.
-2. **Placeholders**: fill in the bracketed text in `index.html`.
-   - Line 202: what he handles day to day.
-   - Line 223: the Roblox game link.
-   - Line 236: rates or availability.
-3. **Refresh the mesh after an avatar change**:
+1. **Music ("In Another Life")**: drop a copy he has the rights to host at `audio/track.mp3`, then remove the
+   `hidden` attribute from `<button id="snd">` in `index.html`. Until then the button stays hidden. The song was
+   not downloaded because it is copyrighted. Click to play only, it never autoplays.
+2. **Placeholders**: fill in the bracketed text in `index.html` (search for `[`): what he handles day to day, the
+   Roblox game link, rates or availability.
+3. **Real 3D avatar**: the old mesh showed an older outfit, so it was removed; the hero shows his current avatar
+   (`img/avatar.png`) as a floating, mouse-tilted 2D render. Roblox serves the 3D model only to signed-in users.
    - Sign in to Roblox in a browser.
    - Open https://thumbnails.roblox.com/v1/users/avatar-3d?userId=7173367269 and copy `imageUrl`.
-   - Run `node tools/avatar.mjs <imageUrl>`.
+   - Run `node tools/avatar.mjs <imageUrl>`; the page switches to live 3D on its own once `models/` has a mesh.
    - If the item names change, update the loadout list as well.
+
+## Fonts
+
+Geist and Geist Mono (OFL-1.1, from npm `geist` 1.10.0) are self-hosted in `fonts/`. The loader waits for them
+(1.2 s cap) before showing its text, so it never flashes a fallback font.
+
 ## Live
 
 - **Site**: https://ay6741ay6741-sudo.github.io/potateos-portfolio/ (GitHub Pages from `master`, `/`), published
