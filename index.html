@@ -57,6 +57,7 @@ main{overflow-x:hidden;overflow-x:clip}
 .mp{position:fixed;right:20px;bottom:20px;z-index:90;width:min(356px,calc(100vw - 40px));aspect-ratio:16/9;min-height:200px;border:1px solid var(--ln);background:#000;filter:grayscale(1);transition:opacity .4s,transform .4s}
 .mp[hidden]{display:block;opacity:0;transform:translateY(16px);pointer-events:none}
 .mp iframe{width:100%;height:100%;display:block;border:0}
+.mp.tap::before{content:'Tap \25B6 on the video to play';position:absolute;left:0;right:0;bottom:100%;padding:0 0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--wt);text-align:right}
 @keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
 @media (max-width:760px){.nav ul{display:none}}
 
@@ -425,24 +426,25 @@ else ScrollTrigger.create({
    Swap the song: change IDS (first one that embeds wins). Add ?mute to the URL to test silently. */
 (() => {
   const IDS = ['oXEyW4rA4Z8', 'Ahha3Cqe_fk', 'nmm5kEZkS8Q']; // Katy Perry - The One That Got Away ("in another life I would be your girl")
-  const b = $('#snd'), card = $('#mp'); let p = null, i = 0, on = false;
-  const set = (v) => { on = v; b.classList.toggle('is-on', v); b.setAttribute('aria-pressed', String(v)); };
-  const make = () => { p = new YT.Player('yt', {
-    host: 'https://www.youtube-nocookie.com', videoId: IDS[0], width: 356, height: 200,
-    playerVars: { autoplay: 1, loop: 1, playlist: IDS[0], playsinline: 1, rel: 0 },
-    events: {
-      onReady: (e) => { if (/[?&]mute\b/.test(location.search)) e.target.mute(); else e.target.setVolume(60); e.target.playVideo(); },
-      onStateChange: (e) => { if (e.data === YT.PlayerState.PLAYING) set(true); else if (e.data === YT.PlayerState.PAUSED) set(false); },
-      onError: () => { if (++i < IDS.length) p.loadPlaylist({ playlist: [IDS[i]] }); else set(false); } // all blocked: card stays, YouTube's own "Watch on YouTube" link still works
-    } }); };
+  const b = $('#snd'), card = $('#mp'); let p = null, ready = false, want = false, i = 0, on = false, t;
+  const set = (v) => { on = v; b.classList.toggle('is-on', v); b.setAttribute('aria-pressed', String(v)); if (v) card.classList.remove('tap'); };
+  // Preload the player so the tap itself can start it: phones (iPhone, Discord's in-app browser) block sound started after an async load.
+  const load = () => { if (p) return; p = 1;
+    window.onYouTubeIframeAPIReady = () => { p = new YT.Player('yt', {
+      host: 'https://www.youtube-nocookie.com', videoId: IDS[0], width: 356, height: 200,
+      playerVars: { loop: 1, playlist: IDS[0], playsinline: 1, rel: 0 },
+      events: {
+        onReady: (e) => { ready = true; if (/[?&]mute\b/.test(location.search)) e.target.mute(); else e.target.setVolume(60); if (want) e.target.playVideo(); },
+        onStateChange: (e) => { if (e.data === YT.PlayerState.PLAYING) set(true); else if (e.data === YT.PlayerState.PAUSED) set(false); },
+        onError: () => { if (++i < IDS.length) { p.loadPlaylist({ playlist: [IDS[i]] }); p.setLoop(true); } else card.classList.add('tap'); }
+      } }); };
+    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => { p = null; card.classList.add('tap'); }; document.head.append(s); };
+  addEventListener('load', () => setTimeout(load, 1500));
   b.addEventListener('click', () => {
-    if (!p) {
-      card.hidden = false; set(true);
-      window.onYouTubeIframeAPIReady = make;
-      const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => { set(false); card.hidden = true; }; document.head.append(s);
-      return;
-    }
-    if (on) { p.pauseVideo(); set(false); card.hidden = true; } else { card.hidden = false; p.playVideo(); set(true); }
+    if (on) { p.pauseVideo(); set(false); want = false; card.hidden = true; return; }
+    load(); want = true; card.hidden = false;
+    if (ready) p.playVideo();
+    clearTimeout(t); t = setTimeout(() => { if (!on && want) card.classList.add('tap'); }, 2500); // browser still blocked it: ask for a tap on YouTube's own play button
   });
 })();
 
