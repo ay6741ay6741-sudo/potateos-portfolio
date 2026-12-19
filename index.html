@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potateos_kingdom — Manager, Throw an Egg Into Space</title>
+<meta name="description" content="Potateos_kingdom: manager for the Roblox game Throw an Egg Into Space (300,000+ CCU). Available for professional work.">
+<meta name="theme-color" content="#070707">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070707'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23f5f5f2'%3EPK%3C/text%3E%3C/svg%3E">
+<noscript><style>.loader{display:none}</style></noscript>
+<style>
+:root{--bk:#070707;--wt:#f5f5f2;--g1:#8b8b87;--g2:#3a3a38;--g3:#161616;--ln:rgba(245,245,242,.1);--sans:Inter,"SF Pro Display",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bk);color:var(--wt);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+html.rm{scroll-behavior:smooth}
+body{overflow-x:hidden;overflow-x:clip}
+::selection{background:var(--wt);color:var(--bk)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.dim{color:var(--g1)}
+main{overflow-x:hidden;overflow-x:clip}
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:100;background:var(--wt);color:var(--bk);display:flex;align-items:flex-end;justify-content:space-between;padding:var(--pad)}
+.loader b{font-size:clamp(64px,16vw,220px);font-weight:600;letter-spacing:-.06em;line-height:.8}
+.loader span{font-family:var(--mono);font-size:clamp(28px,5vw,64px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.rm .loader{display:none}
+
+/* cursor */
+.cur,.cur-r{position:fixed;left:0;top:0;z-index:95;pointer-events:none;border-radius:50%;mix-blend-mode:difference;opacity:0}
+.cur{width:6px;height:6px;margin:-3px;background:var(--wt)}
+.cur-r{width:38px;height:38px;margin:-19px;border:1px solid var(--wt);transition:width .3s,height .3s,margin .3s}
+.cur-r.big{width:72px;height:72px;margin:-36px}
+@media (pointer:fine){.cur,.cur-r{opacity:1}}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);mix-blend-mode:difference;color:#fff}
+.logo{font-weight:600;letter-spacing:-.05em;font-size:22px}
+.nav ul{display:flex;gap:28px;list-style:none}
+.nav ul a{position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.snd{display:flex;align-items:center;gap:10px}
+.eq{display:flex;align-items:flex-end;gap:2px;height:12px}
+.eq i{width:2px;height:100%;background:currentColor;transform-origin:bottom;transform:scaleY(.25);animation:eq 1s ease-in-out infinite;animation-play-state:paused}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}
+.snd.is-on .eq i{animation-play-state:running}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+@media (max-width:760px){.nav ul{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) 28px;overflow:hidden;isolation:isolate}
+.grid{position:absolute;inset:0;z-index:-2;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:72px 72px;background-position:-1px -1px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 80%)}
+.glow{position:absolute;left:0;top:0;z-index:-1;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(245,245,242,.11),transparent 62%);pointer-events:none;transform:translate(70vw,40vh)}
+.stage{position:absolute;top:0;right:0;bottom:0;width:52vw;z-index:2;pointer-events:none}
+.stage canvas{width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
+.stage.is-3d canvas{opacity:1}
+.stage img{position:absolute;left:50%;top:52%;width:min(80%,560px);transform:translate(-50%,-50%);filter:grayscale(1) contrast(1.1);opacity:0;transition:opacity .8s}
+.stage.is-2d img{opacity:1}.stage.is-2d canvas{display:none}
+.kicker{display:flex;gap:18px;align-items:center;margin-bottom:22px;position:relative;z-index:3}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--wt);box-shadow:0 0 0 0 rgba(245,245,242,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,245,242,.5)}70%{box-shadow:0 0 0 10px rgba(245,245,242,0)}100%{box-shadow:0 0 0 0 rgba(245,245,242,0)}}
+.htitle{position:relative;z-index:1;font-size:clamp(54px,13.4vw,240px);font-weight:600;letter-spacing:-.06em;line-height:.84;text-transform:uppercase}
+.htitle .ln{display:block;overflow:hidden;overflow:clip;padding-bottom:.04em}
+.htitle .ln:last-child{padding-bottom:.12em;margin-bottom:-.08em;color:transparent;-webkit-text-stroke:1.5px var(--wt)}
+.hfoot{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;padding-top:20px;border-top:1px solid var(--ln)}
+.hfoot b{display:block;font-size:clamp(17px,1.6vw,22px);font-weight:600;letter-spacing:-.03em;margin-top:6px}
+.hfoot div:last-child{text-align:right}
+@media (max-width:760px){
+ .hero{justify-content:flex-start;padding-top:104px}
+ .stage{top:auto;bottom:118px;height:56svh;width:100%}
+ .hfoot{position:absolute;left:var(--pad);right:var(--pad);bottom:24px;grid-template-columns:1fr 1fr}
+ .hfoot div:last-child{display:none}
+}
+
+/* marquee */
+.mq{border-block:1px solid var(--ln);overflow:hidden;padding:26px 0;white-space:nowrap}
+.mq-t{display:inline-flex;will-change:transform}
+.mq-g{display:inline-flex;align-items:center;gap:40px;padding-right:40px;font-size:clamp(38px,6vw,92px);font-weight:600;letter-spacing:-.05em;text-transform:uppercase}
+.mq-g em{font-style:normal;color:transparent;-webkit-text-stroke:1px var(--wt)}
+.mq-g i{width:.28em;height:.28em;border-radius:50%;background:var(--wt);display:inline-block}
+
+/* sections */
+.sec{padding:clamp(96px,14vw,200px) var(--pad);position:relative}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:clamp(40px,6vw,80px);border-bottom:1px solid var(--ln);padding-bottom:16px}
+.h2{font-size:clamp(40px,7.4vw,128px);font-weight:600;letter-spacing:-.055em;line-height:.9}
+.rv>div{padding-bottom:.16em;margin-bottom:-.16em}
+.lead{font-size:clamp(28px,4.4vw,68px);font-weight:600;letter-spacing:-.045em;line-height:1.04;max-width:18ch}
+.lead .w{display:inline-block}
+.ph{display:inline-block;margin-top:40px;padding:14px 18px;border:1px dashed var(--g2);color:var(--g1);font-family:var(--mono);font-size:13px}
+.about-g{display:grid;grid-template-columns:1fr 2.2fr;gap:40px}
+.about-g aside{display:flex;flex-direction:column;gap:14px;padding-top:12px}
+@media (max-width:760px){.about-g{grid-template-columns:1fr}}
+
+/* stats */
+.stats{background:var(--wt);color:var(--bk)}
+.stats .sh{border-color:rgba(7,7,7,.12)}
+.big{font-size:clamp(76px,19vw,330px);font-weight:600;letter-spacing:-.07em;line-height:.82;font-variant-numeric:tabular-nums}
+.big-l{margin-top:24px;font-size:clamp(18px,2vw,28px);letter-spacing:-.03em;font-weight:500;min-height:1.3em}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(60px,9vw,120px);border-top:1px solid rgba(7,7,7,.12)}
+.facts div{padding:22px 0;border-bottom:1px solid rgba(7,7,7,.12)}
+.facts b{display:block;font-size:clamp(18px,1.8vw,26px);letter-spacing:-.035em;font-weight:600;margin-top:8px}
+.stats .dim{color:#6b6b67}
+@media (max-width:760px){.facts{grid-template-columns:1fr 1fr}}
+
+/* work cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln)}
+.card{position:relative;background:var(--bk);padding:clamp(28px,3.4vw,48px);min-height:300px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--wt);transform:scaleY(0);transform-origin:bottom;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.card h3{font-size:clamp(28px,3.2vw,48px);font-weight:600;letter-spacing:-.045em;line-height:1;margin:22px 0 14px}
+.card p{color:var(--g1);max-width:36ch;line-height:1.5}
+.card .go{display:flex;justify-content:space-between;align-items:center;margin-top:34px}
+.arr{width:46px;height:46px;border:1px solid var(--g2);border-radius:50%;display:grid;place-items:center;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+a.card:hover::before{transform:scaleY(1)}
+a.card:hover{color:var(--bk)}a.card:hover p,a.card:hover .dim{color:#555}
+a.card:hover .arr{transform:rotate(-45deg);border-color:var(--bk)}
+a.card,a.card *{transition:color .4s}
+@media (max-width:760px){.cards{grid-template-columns:1fr}.card{min-height:240px}}
+
+/* loadout */
+.lo{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(30px,5vw,80px);align-items:start}
+.lo-h{position:sticky;top:110px}
+.lo-h p{color:var(--g1);margin-top:22px;max-width:32ch;line-height:1.5}
+.lo-list{list-style:none;border-top:1px solid var(--ln)}
+.lo-row{position:relative;display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:baseline;padding:20px 8px;border-bottom:1px solid var(--ln);overflow:hidden;isolation:isolate}
+.lo-row::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--wt);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.lo-n{font-size:clamp(17px,1.7vw,24px);font-weight:600;letter-spacing:-.03em}
+@media (pointer:fine){.lo-row:hover::before{transform:scaleX(1)}.lo-row:hover{color:var(--bk)}.lo-row:hover .dim{color:#555}}
+@media (max-width:760px){.lo{grid-template-columns:1fr}.lo-h{position:static}.lo-row{grid-template-columns:32px 1fr}.lo-row .slot{grid-column:2}}
+
+/* play */
+.play-w{position:relative;border:1px solid var(--ln);height:min(78svh,720px);min-height:460px;overflow:hidden;background:#050505}
+#egg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;cursor:pointer}
+#egg:focus-visible{box-shadow:inset 0 0 0 1px var(--wt)}
+.hud{position:absolute;left:24px;right:24px;top:20px;display:flex;justify-content:space-between;pointer-events:none}
+.hud b{display:block;font-size:clamp(28px,4vw,56px);font-weight:600;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin-top:4px}
+.hud div:last-child{text-align:right}
+.msg{position:absolute;left:0;right:0;bottom:84px;text-align:center;pointer-events:none}
+.meter{position:absolute;left:24px;right:24px;bottom:28px;height:2px;background:var(--g3);pointer-events:none}
+.meter i{position:absolute;inset:0;background:var(--wt);transform-origin:left;transform:scaleX(0)}
+.meter s{position:absolute;top:-6px;bottom:-6px;left:96.5%;width:1px;background:var(--g1)}
+
+/* contact */
+.join{text-align:center;padding-bottom:clamp(80px,10vw,140px)}
+.join .h2{font-size:clamp(52px,11vw,200px);line-height:.86}
+.join p{color:var(--g1);max-width:46ch;margin:30px auto 0;line-height:1.55;font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:48px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:14px;padding:20px 30px;border:1px solid var(--g2);border-radius:999px;overflow:hidden;isolation:isolate;font-weight:600;letter-spacing:-.02em;transition:color .45s,border-color .45s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--wt);border-radius:inherit;transform:translateY(101%);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.btn:hover{color:var(--bk);border-color:var(--wt)}.btn:hover::before{transform:none}
+.btn.pri{background:var(--wt);color:var(--bk);border-color:var(--wt)}
+.btn.pri::before{background:var(--bk)}.btn.pri:hover{color:var(--wt)}
+.btn small{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+
+footer{padding:0 var(--pad) 28px;border-top:1px solid var(--ln);overflow:hidden}
+.fw{font-size:clamp(60px,15.6vw,300px);font-weight:600;letter-spacing:-.07em;line-height:.8;padding-top:60px;white-space:nowrap;text-transform:uppercase}
+.fb{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;margin-top:34px}
+</style>
+</head>
+<body>
+<div class="loader" aria-hidden="true"><b>PK</b><span id="ld">000</span></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"></div><div class="cur-r" aria-hidden="true"></div>
+
+<nav class="nav">
+  <a href="#top" class="logo" aria-label="Back to top">PK</a>
+  <ul class="mono">
+    <li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#loadout">Loadout</a></li><li><a href="#play">Play</a></li><li><a href="#hire">Hire</a></li>
+  </ul>
+  <button class="snd mono" id="snd" aria-pressed="false" aria-label="Play music"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="sndt">Sound off</span></button>
+</nav>
+
+<main>
+<header class="hero" id="top">
+  <div class="grid"></div><div class="glow"></div>
+  <div class="stage" id="avatar"><img src="img/avatar.png" alt="KingdomPotateo's Roblox avatar" width="720" height="720" loading="lazy"></div>
+  <div class="kicker mono"><span class="dot"></span><span>Available for professional work</span></div>
+  <h1 class="htitle" aria-label="Potateos_kingdom"><span class="ln">Potateos</span><span class="ln">_kingdom</span></h1>
+  <div class="hfoot">
+    <div><span class="mono dim">Role</span><b>Manager — Throw an Egg Into Space</b></div>
+    <div><span class="mono dim">Peak</span><b>300,000+ CCU</b></div>
+    <div><span class="mono dim">Scroll</span><b>↓</b></div>
+  </div>
+</header>
+
+<section class="mq" aria-hidden="true">
+  <div class="mq-t">
+    <div class="mq-g"><span>Manager</span><i></i><em>Throw an Egg Into Space</em><i></i><span>300,000+ CCU</span><i></i><em>Available for hire</em><i></i></div>
+    <div class="mq-g"><span>Manager</span><i></i><em>Throw an Egg Into Space</em><i></i><span>300,000+ CCU</span><i></i><em>Available for hire</em><i></i></div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="sh"><h2 class="mono">(01) About</h2><span class="mono dim">He/Him</span></div>
+  <div class="about-g">
+    <aside class="mono dim"><span>Potateos_kingdom</span><span>Roblox: KingdomPotateo</span><span>Professional</span></aside>
+    <div>
+      <p class="lead">I work professionally on Roblox games. I manage Throw an Egg Into Space, a Roblox game that has passed 300,000 players online at the same time.</p>
+      <span class="ph">[Add a line about what you handle day to day]</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec stats" id="stats">
+  <div class="sh"><h2 class="mono">(02) The number</h2><span class="mono dim">Throw an Egg Into Space</span></div>
+  <div class="big" id="ccu">0</div>
+  <p class="big-l" id="ccul">Players online at the same time</p>
+  <div class="facts">
+    <div><span class="mono dim">Role</span><b>Manager</b></div>
+    <div><span class="mono dim">Game</span><b>Throw an Egg Into Space</b></div>
+    <div><span class="mono dim">Platform</span><b>Roblox</b></div>
+    <div><span class="mono dim">Status</span><b>Open to work</b></div>
+  </div>
+</section>
+
+<section class="sec" id="work">
+  <div class="sh"><h2 class="h2 rv">Work</h2><span class="mono dim">(03)</span></div>
+  <div class="cards">
+    <a class="card" href="https://discord.gg/throwaneggintospace" target="_blank" rel="noopener">
+      <div><span class="mono dim">Manager</span><h3>Throw an Egg Into Space</h3><p>The game's community server. 300,000+ players online at once. <span class="dim">[Add the Roblox game link]</span></p></div>
+      <div class="go"><span class="mono">discord.gg/throwaneggintospace</span><span class="arr">↗</span></div>
+    </a>
+    <a class="card" href="https://appeal.gg/throwaneggintospace" target="_blank" rel="noopener">
+      <div><span class="mono dim">Appeals</span><h3>Ban appeals</h3><p>Where players of Throw an Egg Into Space send their appeals.</p></div>
+      <div class="go"><span class="mono">appeal.gg/throwaneggintospace</span><span class="arr">↗</span></div>
+    </a>
+    <a class="card" href="https://discord.gg/pm3twtA78w" target="_blank" rel="noopener">
+      <div><span class="mono dim">Contact &amp; hire</span><h3>Legacy Games</h3><p>Roblox developer community, est. Nov 2026. The place to reach me for work.</p></div>
+      <div class="go"><span class="mono">discord.gg/pm3twtA78w</span><span class="arr">↗</span></div>
+    </a>
+    <div class="card">
+      <div><span class="mono dim">Hire me</span><h3>What I take on</h3><p class="dim">[List the work you take on: management, moderation, community, other]</p></div>
+      <div class="go"><span class="mono dim">[Rates or availability]</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="loadout">
+  <div class="lo">
+    <div class="lo-h"><h2 class="h2 rv">Loadout</h2><p>What KingdomPotateo is wearing on Roblox, piece by piece. Same avatar as the 3D model up top.</p></div>
+    <ol class="lo-list">
+      <li class="lo-row"><span class="mono dim">01</span><span class="lo-n">Korblox Deathwalker - Head</span><span class="mono dim slot">Head</span></li>
+      <li class="lo-row"><span class="mono dim">02</span><span class="lo-n">Korblox Deathwalker - Torso</span><span class="mono dim slot">Torso</span></li>
+      <li class="lo-row"><span class="mono dim">03</span><span class="lo-n">Korblox Deathspeaker Left Leg</span><span class="mono dim slot">Left leg</span></li>
+      <li class="lo-row"><span class="mono dim">04</span><span class="lo-n">Korblox Deathspeaker Right Leg</span><span class="mono dim slot">Right leg</span></li>
+      <li class="lo-row"><span class="mono dim">05</span><span class="lo-n">Korblox Deathwalker - Scythe</span><span class="mono dim slot">Back</span></li>
+      <li class="lo-row"><span class="mono dim">06</span><span class="lo-n">Headless Horseman's New Head</span><span class="mono dim slot">Gear</span></li>
+      <li class="lo-row"><span class="mono dim">07</span><span class="lo-n">White Angelic Viking Accurate Angel Hat</span><span class="mono dim slot">Hat</span></li>
+      <li class="lo-row"><span class="mono dim">08</span><span class="lo-n">ADDON – Iron Horns | White</span><span class="mono dim slot">Horns</span></li>
+      <li class="lo-row"><span class="mono dim">09</span><span class="lo-n">Red Iron Horns</span><span class="mono dim slot">Horns</span></li>
+      <li class="lo-row"><span class="mono dim">10</span><span class="lo-n">Cross Emo Spikey Chain Crown Black</span><span class="mono dim slot">Crown</span></li>
+      <li class="lo-row"><span class="mono dim">11</span><span class="lo-n">Black Extreme Spiky Emo Messy Boy Hair 60.</span><span class="mono dim slot">Hair</span></li>
+      <li class="lo-row"><span class="mono dim">12</span><span class="lo-n">Rough Steel Black Body And Neck Chains</span><span class="mono dim slot">Neck</span></li>
+      <li class="lo-row"><span class="mono dim">13</span><span class="lo-n">Silver Waist Chain</span><span class="mono dim slot">Waist</span></li>
+      <li class="lo-row"><span class="mono dim">14</span><span class="lo-n">vkei Shirt</span><span class="mono dim slot">Shirt</span></li>
+      <li class="lo-row"><span class="mono dim">15</span><span class="lo-n">地獄 Pants</span><span class="mono dim slot">Pants</span></li>
+      <li class="lo-row"><span class="mono dim">16</span><span class="lo-n">Levitation Animation Pack</span><span class="mono dim slot">Animation</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="play">
+  <div class="sh"><h2 class="h2 rv">Throw the egg</h2><span class="mono dim">(04)</span></div>
+  <div class="play-w">
+    <canvas id="egg" tabindex="0" aria-label="Throw the egg game. Hold Space or press and hold to charge, release to throw."></canvas>
+    <div class="hud"><div><span class="mono dim">Altitude</span><b id="alt">0 km</b></div><div><span class="mono dim">Best</span><b id="best">0 km</b></div></div>
+    <p class="msg mono" id="msg">Hold to charge · release to throw</p>
+    <div class="meter"><i id="mt"></i><s></s></div>
+  </div>
+</section>
+
+<section class="sec join" id="hire">
+  <span class="mono dim">(05) Contact &amp; hire</span>
+  <h2 class="h2 rv" style="margin-top:28px">Let's work<br>together.</h2>
+  <p>Want me on your game? Message me in Legacy Games, my Discord for contact and hiring. Players of Throw an Egg Into Space: the game server and appeals are below.</p>
+  <div class="btns">
+    <a class="btn pri" href="https://discord.gg/pm3twtA78w" target="_blank" rel="noopener">Hire me on Discord <small>Legacy Games</small></a>
+    <a class="btn" href="https://discord.gg/throwaneggintospace" target="_blank" rel="noopener">Game Discord <small>TOSS</small></a>
+    <a class="btn" href="https://appeal.gg/throwaneggintospace" target="_blank" rel="noopener">Appeal</a>
+    <button class="btn" id="copy">potateos_kingdom <small id="copyt">Copy</small></button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="fw" aria-hidden="true">Potateos</div>
+  <div class="fb mono dim"><span>Potateos_kingdom — He/Him</span><span>Manager, Throw an Egg Into Space</span><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/ScrambleTextPlugin.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE = matchMedia('(pointer: fine)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+document.documentElement.classList.toggle('rm', RM);
+history.scrollRestoration = 'manual'; scrollTo(0, 0);
+
+/* Lenis on GSAP's clock */
+let lenis = null;
+if (!RM) {
+  lenis = new Lenis({ autoRaf: false, anchors: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  lenis.stop();
+}
+
+/* hero split, hidden until intro */
+const hs = RM ? null : SplitText.create('.htitle .ln', { type: 'chars' });
+if (hs) gsap.set(hs.chars, { yPercent: 118 });
+if (!RM) gsap.set('.kicker, .hfoot > *, .nav', { autoAlpha: 0, y: 14 });
+
+function intro() {
+  window.__pkIntro = true;
+  window.dispatchEvent(new Event('pk:intro'));
+  if (lenis) lenis.start();
+  if (!hs) return;
+  gsap.to(hs.chars, { yPercent: 0, duration: 1.3, ease: 'expo.out', stagger: 0.03, delay: 0.1 });
+  gsap.to('.kicker, .hfoot > *, .nav', { autoAlpha: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.07, delay: 0.45 });
+}
+if (RM) intro();
+else {
+  const c = { v: 0 }, ld = $('#ld');
+  gsap.timeline()
+    .to(c, { v: 100, duration: 1.1, ease: 'power2.inOut', onUpdate: () => { ld.textContent = String(Math.round(c.v)).padStart(3, '0'); } })
+    .to('.loader', { yPercent: -100, duration: 0.95, ease: 'expo.inOut', onStart: intro })
+    .set('.loader', { display: 'none' });
+}
+
+if (!RM) {
+  /* hero parallax */
+  gsap.to('.htitle', { yPercent: -22, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.grid', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  /* mouse-only background glow + cursor */
+  if (FINE) {
+    const gx = gsap.quickTo('.glow', 'x', { duration: 1.1, ease: 'power3' }), gy = gsap.quickTo('.glow', 'y', { duration: 1.1, ease: 'power3' });
+    const dx = gsap.quickTo('.cur', 'x', { duration: 0.12 }), dy = gsap.quickTo('.cur', 'y', { duration: 0.12 });
+    const rx = gsap.quickTo('.cur-r', 'x', { duration: 0.45, ease: 'power3' }), ry = gsap.quickTo('.cur-r', 'y', { duration: 0.45, ease: 'power3' });
+    const hero = $('.hero');
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY);
+      const r = hero.getBoundingClientRect();
+      if (r.bottom > 0) { gx(e.clientX - r.left); gy(e.clientY - r.top); }
+    }, { passive: true });
+    const ring = $('.cur-r');
+    document.querySelectorAll('a, button, #egg, .lo-row').forEach((el) => {
+      el.addEventListener('pointerenter', () => ring.classList.add('big'));
+      el.addEventListener('pointerleave', () => ring.classList.remove('big'));
+    });
+  }
+
+  /* marquee: paused off screen, scroll velocity boosts it */
+  const mq = gsap.to('.mq-t', { xPercent: -50, duration: 26, ease: 'none', repeat: -1, paused: true });
+  ScrollTrigger.create({
+    trigger: '.mq', start: 'top bottom', end: 'bottom top',
+    onToggle: (s) => (s.isActive ? mq.play() : mq.pause()),
+    onUpdate: (s) => {
+      const v = Math.min(Math.abs(s.getVelocity()) / 500, 4);
+      gsap.to(mq, { timeScale: 1 + v, duration: 0.2, overwrite: true, onComplete: () => gsap.to(mq, { timeScale: 1, duration: 1.2 }) });
+    }
+  });
+
+  /* headings: line reveal */
+  document.querySelectorAll('.rv').forEach((el) => SplitText.create(el, {
+    type: 'words,lines', mask: 'lines', autoSplit: true,
+    onSplit: (self) => gsap.from(self.lines, { yPercent: 125, duration: 1.1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: el, start: 'top 88%' } })
+  }));
+
+  /* about: scrubbed word light-up */
+  SplitText.create('.lead', {
+    type: 'words', wordsClass: 'w', autoSplit: true,
+    onSplit: (self) => gsap.fromTo(self.words, { opacity: 0.14 }, { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: '.lead', start: 'top 80%', end: 'bottom 40%', scrub: true } })
+  });
+
+  /* rows + cards + section labels */
+  gsap.set('.lo-row, .card, .facts > div', { autoAlpha: 0, y: 26 });
+  ScrollTrigger.batch('.lo-row, .card, .facts > div', { start: 'top 92%', once: true, onEnter: (b) => gsap.to(b, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.06 }) });
+  gsap.from('.join p, .btns > *', { autoAlpha: 0, y: 20, duration: 0.9, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: '.btns', start: 'top 92%' } });
+  gsap.from('.fw', { yPercent: 40, ease: 'none', scrollTrigger: { trigger: 'footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+
+  /* loadout hover scramble (mouse only) */
+  if (FINE) document.querySelectorAll('.lo-row').forEach((row) => {
+    const n = $('.lo-n', row), t = n.textContent;
+    row.addEventListener('pointerenter', () => gsap.to(n, { duration: 0.6, scrambleText: { text: t, chars: 'upperCase', speed: 0.6 }, overwrite: true }));
+  });
+}
+
+/* the number */
+const ccu = $('#ccu'), ccul = $('#ccul');
+const fmt = (n) => Math.round(n).toLocaleString('en-US') + '+';
+if (RM) ccu.textContent = fmt(300000);
+else ScrollTrigger.create({
+  trigger: '#stats', start: 'top 70%', once: true,
+  onEnter: () => {
+    const o = { v: 0 };
+    gsap.to(o, { v: 300000, duration: 2.4, ease: 'power3.out', onUpdate: () => { ccu.textContent = fmt(o.v); } });
+    gsap.to(ccul, { duration: 1.4, delay: 0.3, scrambleText: { text: ccul.textContent, chars: '01', speed: 0.5 } });
+  }
+});
+
+/* sound: click to play, never autoplay */
+(() => {
+  const b = $('#snd'), t = $('#sndt'); let a = null, on = false;
+  const off = (label) => { on = false; b.classList.remove('is-on'); b.setAttribute('aria-pressed', 'false'); t.textContent = label; };
+  b.addEventListener('click', () => {
+    if (!a) { a = new Audio('audio/track.mp3'); a.preload = 'none'; a.loop = true; a.muted = true; a.volume = 0; a.addEventListener('error', () => off('Track missing')); }
+    gsap.killTweensOf(a);
+    if (on) { off('Sound off'); gsap.to(a, { volume: 0, duration: 0.6, onComplete: () => a.pause() }); return; }
+    a.muted = false;
+    a.play().then(() => { on = true; b.classList.add('is-on'); b.setAttribute('aria-pressed', 'true'); t.textContent = 'Sound on'; gsap.to(a, { volume: 0.6, duration: 1.2 }); })
+      .catch(() => off('Track missing'));
+  });
+})();
+
+/* copy handle */
+$('#copy').addEventListener('click', () => {
+  const t = $('#copyt');
+  (navigator.clipboard ? navigator.clipboard.writeText('potateos_kingdom') : Promise.reject()).then(() => { t.textContent = 'Copied'; }, () => { t.textContent = 'potateos_kingdom'; });
+  setTimeout(() => { t.textContent = 'Copy'; }, 1600);
+});
+
+/* throw the egg */
+(() => {
+  const cv = $('#egg'), cx = cv.getContext('2d'), altEl = $('#alt'), bestEl = $('#best'), msg = $('#msg'), mt = $('#mt');
+  const MARKS = [[10, 'Clouds'], [100, 'Kármán line'], [400, 'Space station'], [35786, 'Geostationary'], [384400, 'The Moon']];
+  const stars = Array.from({ length: 140 }, () => ({ x: Math.random(), y: Math.random(), z: 0.2 + Math.random() * 0.8 }));
+  let W = 0, H = 0, dpr = 1, state = 'idle', p = 0, t0 = 0, km = 0, shown = 0, dur = 2, visible = false, ticking = false;
+  let best = +localStorage.getItem('pk-egg-best') || 0;
+  const kmTxt = (v) => (v < 10 ? v.toFixed(2) : Math.round(v).toLocaleString('en-US')) + ' km';
+  bestEl.textContent = kmTxt(best);
+  const lg = (v) => Math.log10(v + 1);
+
+  function size() { const r = cv.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 1.5); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; draw(); }
+  new ResizeObserver(size).observe(cv);
+
+  function draw() {
+    const per = H * 0.16, ground = H - 70, camLift = Math.max(0, lg(shown) * per - (ground - H * 0.45));
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx.fillStyle = '#050505'; cx.fillRect(0, 0, W, H);
+    for (const s of stars) {
+      const y = ((s.y * H + camLift * s.z * 0.25) % H + H) % H;
+      cx.globalAlpha = 0.25 + s.z * 0.55; cx.fillStyle = '#f5f5f2'; cx.fillRect(s.x * W, y, s.z * 1.6, s.z * 1.6);
+    }
+    cx.globalAlpha = 1; cx.font = '11px ui-monospace,Consolas,monospace'; cx.textBaseline = 'bottom';
+    for (const [m, name] of MARKS) {
+      const y = ground - lg(m) * per + camLift; if (y < -20 || y > H + 20) continue;
+      cx.fillStyle = shown >= m ? 'rgba(245,245,242,.55)' : 'rgba(245,245,242,.18)';
+      cx.fillRect(0, y, W, 1); cx.fillText(name.toUpperCase() + '  ' + m.toLocaleString('en-US') + ' KM', 24, y - 6);
+    }
+    const gy = ground + camLift; if (gy < H + 2) { cx.fillStyle = 'rgba(245,245,242,.35)'; cx.fillRect(0, gy, W, 1); }
+    const ey = ground - lg(shown) * per + camLift - 22, squash = state === 'charging' ? 1 - p * 0.18 : 1;
+    cx.save(); cx.translate(W / 2, ey); cx.rotate(state === 'flying' ? (performance.now() / 120) % (Math.PI * 2) : 0); cx.scale(1 / squash, squash);
+    const gr = cx.createRadialGradient(-5, -8, 2, 0, 0, 26); gr.addColorStop(0, '#ffffff'); gr.addColorStop(1, '#bdbdb8');
+    cx.fillStyle = gr; cx.beginPath(); cx.ellipse(0, 0, 14, 19, 0, 0, Math.PI * 2); cx.fill(); cx.restore();
+    if (state === 'flying') { cx.fillStyle = 'rgba(245,245,242,.12)'; cx.fillRect(W / 2 - 1, ey + 22, 2, Math.min(H, 140)); }
+  }
+
+  const pAt = (now) => { const u = ((now - t0) / 1100) % 2; return u < 1 ? u : 2 - u; };
+  function tick() {
+    const now = performance.now();
+    if (state === 'charging') { p = pAt(now); mt.style.transform = `scaleX(${p})`; }
+    if (state === 'flying') {
+      const u = Math.min((now - t0) / (dur * 1000), 1), e = 1 - Math.pow(1 - u, 3);
+      shown = Math.pow(10, lg(km) * e) - 1; altEl.textContent = kmTxt(shown);
+      if (u >= 1) land();
+    }
+    draw();
+    if (state === 'idle' || state === 'landed') stop();
+  }
+  const start = () => { if (!ticking && visible) { ticking = true; gsap.ticker.add(tick); } };
+  const stop = () => { if (ticking) { ticking = false; gsap.ticker.remove(tick); } };
+
+  function charge() { if (state === 'charging' || state === 'flying') return; visible = true; state = 'charging'; t0 = performance.now(); shown = 0; altEl.textContent = kmTxt(0); msg.textContent = 'Release to throw'; start(); }
+  function release() {
+    if (state !== 'charging') return;
+    p = pAt(performance.now());
+    km = (Math.pow(10, p * 5.66) - 1) * (0.97 + Math.random() * 0.06);
+    dur = 1.4 + p * 1.6; state = 'flying'; t0 = performance.now(); mt.style.transform = 'scaleX(0)';
+    msg.textContent = p > 0.965 ? 'PERFECT' : '…'; start();
+  }
+  function land() {
+    state = 'landed'; shown = km; altEl.textContent = kmTxt(km);
+    const passed = MARKS.filter(([m]) => km >= m).pop();
+    msg.textContent = (passed ? 'Passed ' + passed[1] : 'Still in the sky') + ' · hold to throw again';
+    if (km > best) { best = km; localStorage.setItem('pk-egg-best', String(best)); bestEl.textContent = kmTxt(best); msg.textContent = 'New best · ' + msg.textContent; }
+  }
+
+  cv.addEventListener('pointerdown', (e) => { e.preventDefault(); cv.setPointerCapture(e.pointerId); cv.focus({ preventScroll: true }); charge(); });
+  cv.addEventListener('pointerup', release); cv.addEventListener('pointercancel', release);
+  cv.addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) charge(); } });
+  cv.addEventListener('keyup', (e) => { if (e.code === 'Space') { e.preventDefault(); release(); } });
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && (state === 'charging' || state === 'flying')) start(); else if (!visible) stop(); }).observe(cv);
+})();
+</script>
+
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+const stage = document.getElementById('avatar');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE = matchMedia('(pointer: fine)').matches;
+const fallback = (why) => { console.info('[avatar] showing 2D image:', why); stage.classList.add('is-2d'); stage.querySelector('img').loading = 'eager'; };
+
+if (RM) fallback('reduced motion');
+else new IntersectionObserver((es, io) => {
+  if (!es[0].isIntersecting) return;
+  io.disconnect(); init().catch((e) => fallback(e.message));
+}, { rootMargin: '200px' }).observe(stage);
+
+async function init() {
+  const meta = await (await fetch('models/avatar.json')).json();
+  if (!meta.verts) throw new Error('no converted mesh in models/');
+  const buf = await (await fetch('models/avatar.bin')).arrayBuffer();
+  const n = meta.verts;
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(buf, 0, n * 3), 3));
+  geo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(buf, n * 12, n * 3), 3));
+  geo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(buf, n * 24, n * 2), 2));
+  geo.setIndex(new THREE.BufferAttribute(new Uint32Array(buf, n * 32, meta.index), 1));
+
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' }); }
+  catch (e) { throw new Error('WebGL unavailable'); }
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  stage.prepend(renderer.domElement);
+
+  const loader = new THREE.TextureLoader(), texs = {};
+  const tex = (f) => texs[f] || (texs[f] = loader.load('models/' + f, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true; }));
+  let start = 0;
+  const mats = meta.groups.map((g, i) => {
+    geo.addGroup(start, g.count, i); start += g.count;
+    const m = new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(...g.kd), roughness: 0.58, metalness: 0.12, alphaTest: 0.05, map: g.tex ? tex(g.tex) : null });
+    m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\nfloat pkL = dot(diffuseColor.rgb, vec3(.2126,.7152,.0722)); diffuseColor.rgb = vec3(pkL);'); };
+    return m;
+  });
+
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+  cam.position.set(0, 3.4, 20); cam.lookAt(0, 2.9, 0);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x1a1a1a, 1.2));
+  const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(4, 8, 7); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffffff, 3.2); rim.position.set(-5, 5, -6); scene.add(rim);
+  const fill = new THREE.DirectionalLight(0xcfcfcf, 0.7); fill.position.set(-7, 2, 5); scene.add(fill);
+
+  const mesh = new THREE.Mesh(geo, mats);
+  const h = meta.max[1] - meta.min[1], s = 6.6 / h;
+  mesh.scale.setScalar(s);
+  mesh.position.set(-(meta.min[0] + meta.max[0]) / 2 * s, -meta.min[1] * s, -(meta.min[2] + meta.max[2]) / 2 * s);
+  const spin = new THREE.Group(); spin.add(mesh); spin.rotation.y = Math.PI;
+  const tilt = new THREE.Group(); tilt.add(spin); scene.add(tilt);
+
+  // soft floor glow
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g2 = c.getContext('2d'), rg = g2.createRadialGradient(64, 64, 0, 64, 64, 64);
+  rg.addColorStop(0, 'rgba(255,255,255,.55)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); g2.fillStyle = rg; g2.fillRect(0, 0, 128, 128);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -0.35; scene.add(floor);
+
+  const resize = () => { const w = stage.clientWidth, hh = stage.clientHeight; if (!w || !hh) return; renderer.setSize(w, hh, false); cam.aspect = w / hh; cam.updateProjectionMatrix(); };
+  new ResizeObserver(resize).observe(stage); resize();
+
+  let mx = 0, my = 0, tx = 0, ty = 0, yaw = 0, last = performance.now();
+  if (FINE) addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+
+  const intro = () => {
+    gsap.fromTo(tilt.scale, { x: 0.7, y: 0.7, z: 0.7 }, { x: 1, y: 1, z: 1, duration: 1.8, ease: 'expo.out' });
+    gsap.fromTo(spin.rotation, { y: Math.PI - 2.4 }, { y: Math.PI, duration: 2, ease: 'expo.out' });
+  };
+  if (window.__pkIntro) intro(); else addEventListener('pk:intro', intro, { once: true });
+
+  const render = () => {
+    const now = performance.now(), dt = Math.min((now - last) / 1000, 0.05); last = now;
+    const sc = Math.min(scrollY / innerHeight, 1);
+    yaw += dt * 0.32;
+    tx += (mx * 0.55 - tx) * 0.06; ty += (my * 0.12 - ty) * 0.06;
+    tilt.rotation.y = Math.sin(yaw) * 0.6 + tx + sc * 1.4;
+    tilt.rotation.x = ty;
+    tilt.position.y = Math.sin(now / 640) * 0.14 + sc * 1.2;
+    floor.material.opacity = 0.8 - Math.sin(now / 640) * 0.15;
+    renderer.render(scene, cam);
+  };
+  new IntersectionObserver(([en]) => { if (en.isIntersecting) { last = performance.now(); gsap.ticker.add(render); } else gsap.ticker.remove(render); }).observe(stage);
+  render();
+  stage.classList.add('is-3d');
+}
+</script>
+</body>
+</html>

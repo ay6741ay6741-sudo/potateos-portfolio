@@ -1,0 +1,66 @@
+# Potateos_kingdom portfolio: handoff
+
+One-page portfolio for Potateos_kingdom (manager, Throw an Egg Into Space). The whole site is `index.html`, with CSS and JS
+inline. Libraries live in `vendor/`, so nothing is loaded from a CDN.
+
+## Run it locally
+
+```
+python -I -m http.server 5173
+```
+
+Then open http://localhost:5173/. Use a server rather than opening the file directly: the 3D mesh is loaded with `fetch`.
+
+## What is in it
+
+- **Hero**: name, role, "300,000+ CCU", a 72px hairline grid that follows the mouse (mouse only), and the live 3D Roblox
+  avatar of KingdomPotateo (id 7173367269). It uses three.js 0.170, renders monochrome, rotates when idle, tilts with the
+  mouse, loads lazily and pauses off screen. If WebGL fails, `img/avatar.png` is shown instead.
+- **About**: text that lights up as you scroll. **Stats**: a 300,000+ counter. **Work**: Throw an Egg Into Space plus his
+  management role. **Loadout**: the avatar's real Roblox items.
+- **Throw the egg**: a mini-game. Hold the mouse, touch or Space to charge, release to throw. The best score is saved in
+  localStorage under `pk-egg-best`.
+- **Hire / contact**: Legacy Games Discord (https://discord.gg/pm3twtA78w), the game Discord, the appeal link and his
+  Discord name with a copy button.
+- **Music toggle**: click to play `audio/track.mp3`. It starts off, never autoplays, and hides itself if the file is missing.
+
+## Motion stack
+
+- GSAP 3.15 with ScrollTrigger, SplitText (masked line reveals) and ScrambleText.
+- Lenis smooth scroll, driven by the GSAP ticker.
+- Only transforms and opacity are animated, and anything off screen is paused.
+- Under `prefers-reduced-motion` there is no Lenis and the reveals are static.
+
+## Verified (2026-12-19, built-in browser)
+
+- **Desktop at 1024x768 and mobile at 375x812**: every section was screenshotted, with no console errors and no
+  horizontal overflow. Page width equals viewport width on mobile.
+- **3D avatar**: renders at both sizes.
+- **Egg game**: was stuck at 0 km because the charge value was stale when you released before the next frame. Fixed. A
+  1-second hold now reaches about 178,000 km and the best score saves.
+- **Screenshots**: in the parent session's notes folder, `potateos-screens/`.
+
+## 3D mesh
+
+- `models/avatar.bin` and `avatar.json` are made from Roblox's avatar-3d OBJ by `tools/avatar.mjs`.
+- `models/raw/` keeps the source OBJ/MTL and is not tracked by git.
+- Run `node tools/avatar.mjs --selftest` to check the converter.
+
+## OWNER TODO
+
+1. **Music**: put the real track at `audio/track.mp3`, using a file he has the rights to. The current file is a
+   synthesized placeholder. The Kodak Black track was not downloaded because it is copyrighted.
+2. **Placeholders**: fill in the bracketed text in `index.html`.
+   - Line 202: what he handles day to day.
+   - Line 223: the Roblox game link.
+   - Line 236: rates or availability.
+3. **Refresh the mesh after an avatar change**:
+   - Sign in to Roblox in a browser.
+   - Open https://thumbnails.roblox.com/v1/users/avatar-3d?userId=7173367269 and copy `imageUrl`.
+   - Run `node tools/avatar.mjs <imageUrl>`.
+   - If the item names change, update the loadout list as well.
+4. **Hosting (needs the owner's OK)**: host it on GitHub Pages the same way as jace-portfolio.
+   - Create a public repo, for example `potateos-portfolio`, and push `master`.
+   - Under Settings > Pages, choose Deploy from branch, `master`, `/`.
+   - The site is static and every path is relative, so it works as is.
+   - Nothing has been pushed yet.
