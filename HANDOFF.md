@@ -29,6 +29,11 @@ Then open http://localhost:5173/. Use a server rather than opening the file dire
   - A full-length track would need a licensed player or a self-hosted copy of a commercial recording, so neither is used.
   - Every official preview was transcribed with Whisper. Only Spotify's contains the chorus line; Apple's and Deezer's
     do not.
+  - Autoplay: the song starts as the page opens wherever the browser allows sound. Browsers that block sound until the
+    visitor interacts start it on the first click, tap or key anywhere; scrolling alone cannot start sound in any browser.
+  - Visualizer: React Bits "Threads" (MIT + Commons Clause), ported to plain WebGL2 behind the hero title. A Web Audio
+    analyser (`window.songFx`) drives its amplitude, speed and brightness from the bass, and the nav bars follow the
+    same analyser. It pauses off screen and shows one still frame under reduced motion.
 
 ## Motion stack
 
