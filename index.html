@@ -689,9 +689,9 @@ else new IntersectionObserver((es, io) => {
 }, { rootMargin: '200px' }).observe(stage);
 
 async function init() {
-  const meta = await (await fetch('models/avatar.json')).json();
+  const meta = await (await fetch('models/avatar.json', { cache: 'no-cache' })).json();
   if (!meta.verts) throw new Error('no converted mesh in models/');
-  const buf = await (await fetch('models/avatar.bin')).arrayBuffer();
+  const buf = await (await fetch('models/avatar.bin', { cache: 'no-cache' })).arrayBuffer();
   const n = meta.verts;
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(buf, 0, n * 3), 3));
