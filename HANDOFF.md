@@ -61,14 +61,10 @@ Then open http://localhost:5173/. Use a server rather than opening the file dire
 
 1. **Music**: done (Spotify preview, see above). Nothing to do.
 2. **Placeholders**: fill in the bracketed text in `index.html` (search for `[`): what he handles day to day, the
-   Roblox game link, rates or availability.
-3. **Real 3D avatar**: the old mesh showed an older outfit, so it was removed; the hero shows his current avatar
-   (`img/avatar.png`) as a floating, mouse-tilted 2D render. Roblox serves the 3D model only to signed-in users.
-   - Sign in to Roblox in a browser.
-   - Open https://thumbnails.roblox.com/v1/users/avatar-3d?userId=7173367269 and copy `imageUrl`. For any other
-     player, run `node tools/avatar.mjs <RobloxUsername>` and it prints their link.
-   - Run `node tools/avatar.mjs <imageUrl>`; the page switches to live 3D on its own once `models/` has a mesh.
-   - If the item names change, update the loadout list as well.
+   work he takes on, rates or availability. The game link is filled in (place 128516664027669, Port Studioz).
+3. **3D avatar**: done. `models/` holds his current outfit (pumpkin, tux, crown); the site loads it live in 3D and
+   revalidates on every load. To refresh after an outfit change, copy `imageUrl` from
+   https://thumbnails.roblox.com/v1/users/avatar-3d?userId=7173367269 and run `node tools/avatar.mjs <imageUrl>`.
 
 ## Fonts
 
