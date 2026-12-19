@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Potateos_kingdom — Manager, Throw an Egg Into Space</title>
-<meta name="description" content="Potateos_kingdom: manager for the Roblox game Throw an Egg Into Space (300,000+ CCU). Available for professional work.">
+<meta name="description" content="Potateos_kingdom: manager for the Roblox game Throw an Egg Into Space (500,000+ CCU). Available for professional work.">
 <meta name="theme-color" content="#070707">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070707'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23f5f5f2'%3EPK%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Geist-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
@@ -189,15 +189,15 @@ footer{padding:0 var(--pad) 28px;border-top:1px solid var(--ln);overflow:hidden}
   <h1 class="htitle" aria-label="Potateos_kingdom"><span class="ln">Potateos</span><span class="ln">_kingdom</span></h1>
   <div class="hfoot">
     <div><span class="mono dim">Role</span><b>Manager — Throw an Egg Into Space</b></div>
-    <div><span class="mono dim">Peak</span><b>300,000+ CCU</b></div>
+    <div><span class="mono dim">Peak</span><b>500,000+ CCU</b></div>
     <div><span class="mono dim">Scroll</span><b>↓</b></div>
   </div>
 </header>
 
 <section class="mq" aria-hidden="true">
   <div class="mq-t">
-    <div class="mq-g"><span>Manager</span><i></i><em>Throw an Egg Into Space</em><i></i><span>300,000+ CCU</span><i></i><em>Available for hire</em><i></i></div>
-    <div class="mq-g"><span>Manager</span><i></i><em>Throw an Egg Into Space</em><i></i><span>300,000+ CCU</span><i></i><em>Available for hire</em><i></i></div>
+    <div class="mq-g"><span>Manager</span><i></i><em>Throw an Egg Into Space</em><i></i><span>500,000+ CCU</span><i></i><em>Available for hire</em><i></i></div>
+    <div class="mq-g"><span>Manager</span><i></i><em>Throw an Egg Into Space</em><i></i><span>500,000+ CCU</span><i></i><em>Available for hire</em><i></i></div>
   </div>
 </section>
 
@@ -206,7 +206,7 @@ footer{padding:0 var(--pad) 28px;border-top:1px solid var(--ln);overflow:hidden}
   <div class="about-g">
     <aside class="mono dim"><span>Potateos_kingdom</span><span>Roblox: KingdomPotateo</span><span>Professional</span></aside>
     <div>
-      <p class="lead">I work professionally on Roblox games. I manage Throw an Egg Into Space, a Roblox game that has passed 300,000 players online at the same time.</p>
+      <p class="lead">I work professionally on Roblox games. I manage Throw an Egg Into Space, a Roblox game that has passed 500,000 players online at the same time.</p>
       <span class="ph">[Add a line about what you handle day to day]</span>
     </div>
   </div>
@@ -228,7 +228,7 @@ footer{padding:0 var(--pad) 28px;border-top:1px solid var(--ln);overflow:hidden}
   <div class="sh"><h2 class="h2 rv">Work</h2><span class="mono dim">(03)</span></div>
   <div class="cards">
     <a class="card" href="https://discord.gg/throwaneggintospace" target="_blank" rel="noopener">
-      <div><span class="mono dim">Manager</span><h3>Throw an Egg Into Space</h3><p>The game's community server. 300,000+ players online at once. <span class="dim">[Add the Roblox game link]</span></p></div>
+      <div><span class="mono dim">Manager</span><h3>Throw an Egg Into Space</h3><p>The game's community server. 500,000+ players online at once. <span class="dim">[Add the Roblox game link]</span></p></div>
       <div class="go"><span class="mono">discord.gg/throwaneggintospace</span><span class="arr">↗</span></div>
     </a>
     <a class="card" href="https://appeal.gg/throwaneggintospace" target="_blank" rel="noopener">
@@ -409,12 +409,12 @@ if (!RM) {
 /* the number */
 const ccu = $('#ccu'), ccul = $('#ccul');
 const fmt = (n) => Math.round(n).toLocaleString('en-US') + '+';
-if (RM) ccu.textContent = fmt(300000);
+if (RM) ccu.textContent = fmt(500000);
 else ScrollTrigger.create({
   trigger: '#stats', start: 'top 70%', once: true,
   onEnter: () => {
     const o = { v: 0 };
-    gsap.to(o, { v: 300000, duration: 2.4, ease: 'power3.out', onUpdate: () => { ccu.textContent = fmt(o.v); } });
+    gsap.to(o, { v: 500000, duration: 2.4, ease: 'power3.out', onUpdate: () => { ccu.textContent = fmt(o.v); } });
     gsap.to(ccul, { duration: 1.4, delay: 0.3, scrambleText: { text: ccul.textContent, chars: '01', speed: 0.5 } });
   }
 });

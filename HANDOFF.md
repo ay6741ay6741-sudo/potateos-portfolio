@@ -13,10 +13,10 @@ Then open http://localhost:5173/. Use a server rather than opening the file dire
 
 ## What is in it
 
-- **Hero**: name, role, "300,000+ CCU", a 72px hairline grid that follows the mouse (mouse only), and the live 3D Roblox
+- **Hero**: name, role, "500,000+ CCU", a 72px hairline grid that follows the mouse (mouse only), and the live 3D Roblox
   avatar of KingdomPotateo (id 7173367269). It uses three.js 0.170, renders monochrome, rotates when idle, tilts with the
   mouse, loads lazily and pauses off screen. If WebGL fails, `img/avatar.png` is shown instead.
-- **About**: text that lights up as you scroll. **Stats**: a 300,000+ counter. **Work**: Throw an Egg Into Space plus his
+- **About**: text that lights up as you scroll. **Stats**: a 500,000+ counter. **Work**: Throw an Egg Into Space plus his
   management role. **Loadout**: the avatar's real Roblox items.
 - **Throw the egg**: a mini-game. Hold the mouse, touch or Space to charge, release to throw. The best score is saved in
   localStorage under `pk-egg-best`.
